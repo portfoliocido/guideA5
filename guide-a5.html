@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio A5 - Année 5 La Professionnalité</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6e0b14 0%, #b21f35 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .header p { font-size: 1.3em; opacity: 0.95; margin-bottom: 15px; }
+        .header .subtitle { font-size: 0.95em; opacity: 0.85; font-style: italic; }
+
+        .content { padding: 50px 40px; }
+
+        .contexte {
+            background: #fbeef0;
+            border-left: 5px solid #6e0b14;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 5px;
+        }
+
+        .contexte h3 { color: #8b1a2b; margin-bottom: 10px; }
+
+        .domaine { margin-bottom: 60px; }
+
+        .domaine-header {
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .domaine-header h2 { font-size: 1.8em; margin: 0; }
+        .domaine-icon { font-size: 2.5em; min-width: 60px; }
+
+        .domaine.d1 .domaine-header { background: linear-gradient(135deg, #6e0b14 0%, #b21f35 100%); }
+        .domaine.d2 .domaine-header { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .domaine.d3 .domaine-header { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .domaine.d4 .domaine-header { background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); }
+
+        .questions {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #6e0b14;
+        }
+
+        .domaine.d2 .questions { border-left-color: #11998e; }
+        .domaine.d3 .questions { border-left-color: #4facfe; }
+        .domaine.d4 .questions { border-left-color: #764ba2; }
+
+        .questions h4 { color: #8b1a2b; margin-bottom: 15px; font-size: 1.1em; }
+        .domaine.d2 .questions h4 { color: #0d7a70; }
+        .domaine.d3 .questions h4 { color: #00a5cf; }
+        .domaine.d4 .questions h4 { color: #764ba2; }
+
+        .questions ol { padding-left: 25px; }
+        .questions li { margin-bottom: 12px; line-height: 1.6; }
+
+        .niveau {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        .niveau:hover { border-color: #6e0b14; background: #fdf4f5; box-shadow: 0 5px 15px rgba(110, 11, 20, 0.1); }
+        .domaine.d2 .niveau:hover { border-color: #11998e; }
+        .domaine.d3 .niveau:hover { border-color: #4facfe; }
+        .domaine.d4 .niveau:hover { border-color: #764ba2; }
+
+        .niveau-titre { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+
+        .niveau-numero {
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #6e0b14 0%, #b21f35 100%);
+        }
+
+        .domaine.d2 .niveau-numero { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .domaine.d3 .niveau-numero { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .domaine.d4 .niveau-numero { background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); }
+
+        .niveau h4 { margin: 0; font-size: 1.2em; color: #333; }
+
+        .niveau-subtitle {
+            color: #666;
+            font-size: 0.95em;
+            font-style: italic;
+            margin-bottom: 15px;
+            padding-left: 47px;
+        }
+
+        .niveau-definition {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 3px solid #6e0b14;
+        }
+
+        .domaine.d2 .niveau-definition { border-left-color: #11998e; }
+        .domaine.d3 .niveau-definition { border-left-color: #4facfe; }
+        .domaine.d4 .niveau-definition { border-left-color: #764ba2; }
+
+        .niveau-definition strong { color: #8b1a2b; display: block; margin-bottom: 5px; }
+        .domaine.d2 .niveau-definition strong { color: #0d7a70; }
+        .domaine.d3 .niveau-definition strong { color: #00a5cf; }
+        .domaine.d4 .niveau-definition strong { color: #764ba2; }
+
+        .indicateurs { margin-bottom: 15px; }
+
+        .indicateurs h5 {
+            color: #8b1a2b;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .domaine.d2 .indicateurs h5 { color: #0d7a70; }
+        .domaine.d3 .indicateurs h5 { color: #00a5cf; }
+        .domaine.d4 .indicateurs h5 { color: #764ba2; }
+
+        .indicateurs ul { padding-left: 20px; list-style: none; }
+        .indicateurs li { margin-bottom: 6px; font-size: 0.95em; line-height: 1.5; }
+        .indicateurs li:before { content: "✓ "; color: #4caf50; font-weight: bold; margin-right: 8px; }
+        .indicateurs li.non:before { content: "✗ "; color: #f44336; }
+
+        .exemple {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 3px;
+            font-size: 0.95em;
+            font-style: italic;
+        }
+
+        .exemple strong { color: #ffa500; display: block; margin-bottom: 5px; font-style: normal; }
+
+        .curseur {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 10px 15px;
+            margin-top: 15px;
+            border-radius: 3px;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #2e7d32;
+        }
+
+        .footer {
+            background: #f5f5f5;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 2px solid #e0e0e0;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .footer p { margin-bottom: 10px; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+            .niveau { page-break-inside: avoid; }
+        }
+
+        @media (max-width: 768px) {
+            .content { padding: 30px 20px; }
+            .header { padding: 40px 20px; }
+            .header h1 { font-size: 2em; }
+            .domaine-header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 PORTFOLIO A5</h1>
+            <p>LA PROFESSIONNALITÉ — Autonomie, éthique, installation</p>
+            <p class="subtitle">Votre guide pour incarner le praticien que vous devenez</p>
+        </div>
+
+        <div class="content">
+            <div class="contexte">
+                <h3>📍 CONTEXTE DE CETTE ANNÉE</h3>
+                <p>Autonomie totale, préparation à l'installation, mémoire, réflexion éthique.</p>
+                <p style="margin-top: 10px; color: #8b1a2b;"><strong>Cette année vous accomplit :</strong> vous incarnez votre raisonnement par le toucher, vous assumez vos limites avec éthique, vous remettez en question les dogmes par la recherche, et vous construisez un projet d'installation à l'image de vos valeurs. C'est le passage de l'étudiant au praticien de première intention, garant de la santé de ses patients.</p>
+            </div>
+
+            <!-- DOMAINE 1 -->
+            <div class="domaine d1">
+                <div class="domaine-header">
+                    <div class="domaine-icon">🌿</div>
+                    <h2>Domaine 1 : L'Incarnation du Raisonnement (toucher & intuition)</h2>
+                </div>
+
+                <div class="questions">
+                    <h4>❓ Questions de guidage</h4>
+                    <ol>
+                        <li>Décris une situation clinique complexe où tu as pris une décision de traitement "à l'instinct" ou guidée par le tissu, en dehors d'un protocole classique.</li>
+                        <li>Comment as-tu rationalisé et sécurisé cette intuition a posteriori ?</li>
+                        <li>Comment expliques-tu aujourd'hui la fusion entre tes savoirs théoriques solides et tes perceptions subjectives ?</li>
+                        <li>Comment argumentes-tu cette décision "intuitive" de manière scientifique et professionnelle face à un tuteur ou un médecin ?</li>
+                        <li>Es-tu désormais capable de t'auto-superviser face à l'incertitude sans paniquer ?</li>
+                    </ol>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">1</div><h4>RÉCIT DESCRIPTIF</h4></div>
+                    <div class="niveau-subtitle">Vous racontez la décision intuitive sans l'analyser.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous décrivez la situation et le fait d'avoir suivi votre intuition, sans expliquer comment vous l'avez sécurisée ni comment elle s'articule avec votre savoir.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous décrivez la situation ("J'ai senti qu'il fallait traiter ailleurs que prévu")</li>
+                            <li>Vous notez que vous avez suivi votre ressenti</li>
+                            <li>Vous restez sur le récit</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous ne dites pas comment vous avez rationalisé/sécurisé cette intuition</li>
+                            <li>Vous ne reliez pas l'intuition à votre bagage théorique</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Sur un patient, j'ai senti qu'il fallait travailler une zone que je n'avais pas prévue dans mon plan. J'ai suivi mon instinct et ça a bien fonctionné."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous racontez l'intuition sans l'analyser.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">2</div><h4>CONSTAT / BILAN</h4></div>
+                    <div class="niveau-subtitle">Vous repérez le signal tissulaire et constatez comment vous l'avez rationalisé.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous identifiez ce qui, dans le tissu ou la situation, a guidé votre intuition, et vous constatez comment vous l'avez vérifiée ou sécurisée après coup.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous nommez le signal perçu ("Une densité tissulaire inhabituelle a attiré ma main")</li>
+                            <li>Vous constatez comment vous avez vérifié ("J'ai recoupé avec l'anamnèse, ça concordait")</li>
+                            <li>Vous mesurez le résultat de cette décision</li>
+                            <li>Vous distinguez l'intuition de l'improvisation hasardeuse</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'expliquez pas la fusion profonde entre savoir et perception</li>
+                            <li>Vous ne savez pas encore l'argumenter scientifiquement</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Ce qui a guidé mon intuition, c'est une densité tissulaire inhabituelle que ma main a captée en passant. Après coup, je l'ai sécurisée : j'ai recoupé avec l'histoire du patient et un test complémentaire, et tout concordait. Ce n'était pas du hasard, c'était une perception que j'ai ensuite vérifiée."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous repérez le signal et constatez comment vous l'avez sécurisé.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">3</div><h4>ANALYSE TRANSFORMATRICE</h4></div>
+                    <div class="niveau-subtitle">Vous creusez : vous comprenez la fusion entre savoir et perception, et savez l'argumenter.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous explorez comment vos années de savoir théorique se sont "incarnées" dans votre perception, au point que votre intuition est en réalité un savoir devenu corporel — et vous savez l'argumenter de façon crédible.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous comprenez que votre "intuition" est un savoir expert intériorisé, pas une magie</li>
+                            <li>Vous analysez comment théorie et perception se nourrissent mutuellement</li>
+                            <li>Vous savez traduire votre ressenti en arguments cliniques ("Ce que j'ai senti correspond à tel mécanisme connu")</li>
+                            <li>Vous pouvez défendre votre décision face à un médecin sans la disqualifier ni la survaloriser</li>
+                            <li>Vous reconnaissez aussi les limites de l'intuition (elle se vérifie toujours)</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'avez pas encore pleinement intégré l'auto-supervision face à l'incertitude</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "J'ai compris que ce que j'appelle mon 'intuition' n'a rien de magique : c'est l'aboutissement de cinq ans de savoir qui se sont incarnés dans mes mains. Quand je 'sens' quelque chose, c'est en réalité mon expérience théorique et palpatoire qui reconnaît un schéma plus vite que ma conscience analytique. Théorie et perception ne s'opposent pas : ma théorie affine ma perception, et ma perception donne chair à ma théorie. Face à un médecin, je ne dis pas 'je l'ai senti' : je traduis mon ressenti en arguments — 'la qualité tissulaire et le contexte évoquaient tel mécanisme, ce que l'évolution a confirmé'. Mais je garde une rigueur : une intuition se vérifie toujours, elle ne se suffit jamais à elle-même."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous comprenez la fusion savoir/perception et savez l'argumenter.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">4</div><h4>INTÉGRATION / EXPERTISE</h4></div>
+                    <div class="niveau-subtitle">Vous maîtrisez : vous vous auto-supervisez face à l'incertitude.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous montrez que l'autonomie clinique repose sur la <strong>capacité à s'auto-superviser</strong> : décider en confiance dans l'incertitude, tout en gardant un regard critique sur soi-même. C'est la marque du praticien accompli.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous acceptez l'incertitude comme une composante normale du soin</li>
+                            <li>Vous êtes votre propre superviseur : vous vous questionnez sans vous paralyser</li>
+                            <li>Vous reliez cette posture à votre responsabilité de praticien autonome</li>
+                            <li>Vous savez quand décider seul et quand demander un avis</li>
+                            <li>Vous intégrez que la confiance lucide, pas la certitude, fonde l'expertise</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "L'aboutissement de ces cinq ans, c'est ma capacité à m'auto-superviser. En cabinet, je n'aurai plus de tuteur derrière moi : je devrai être à la fois le praticien qui décide et le regard critique qui se questionne. J'ai appris à accueillir l'incertitude sans paniquer : elle fait partie du soin, et la fuir serait dangereux. Je me fais désormais confiance pour décider dans le flou, tout en gardant la lucidité de savoir quand mon intuition suffit et quand je dois demander un avis ou réorienter. Ce qui fonde mon expertise, ce n'est pas une certitude que je n'aurai jamais : c'est cette confiance lucide en mon jugement, doublée d'une vigilance permanente sur mes propres limites."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous vous auto-supervisez face à l'incertitude avec confiance lucide.</div>
+                </div>
+            </div>
+
+            <!-- DOMAINE 2 -->
+            <div class="domaine d2">
+                <div class="domaine-header">
+                    <div class="domaine-icon">⚖️</div>
+                    <h2>Domaine 2 : Éthique & Interprofessionnalité</h2>
+                </div>
+
+                <div class="questions">
+                    <h4>❓ Questions de guidage</h4>
+                    <ol>
+                        <li>Raconte une situation où tu as été confronté aux limites de ton champ de compétences (réorientation nécessaire, doute éthique).</li>
+                        <li>Comment as-tu géré la communication avec le patient et avec les autres professionnels de santé impliqués ?</li>
+                        <li>Quels obstacles (vocabulaire, susceptibilité) as-tu rencontrés lors de cette coopération interprofessionnelle ?</li>
+                        <li>Comment as-tu adapté ton discours ostéopathique pour être compris et crédible face au corps médical ?</li>
+                        <li>Quels protocoles de communication vas-tu mettre en place dans ton futur cabinet pour fluidifier ces échanges ?</li>
+                    </ol>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">1</div><h4>RÉCIT DESCRIPTIF</h4></div>
+                    <div class="niveau-subtitle">Vous décrivez la limite de compétence sans l'analyser.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous décrivez la situation où vous avez touché aux limites de votre champ, sans explorer comment vous avez communiqué ni les enjeux de la coopération.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous décrivez la situation ("J'ai dû réorienter un patient vers son médecin")</li>
+                            <li>Vous notez que c'était hors de votre champ</li>
+                            <li>Vous restez sur le récit</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous ne décrivez pas comment vous avez communiqué avec le patient et les soignants</li>
+                            <li>Vous n'analysez pas les obstacles de la coopération</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "J'ai reçu un patient dont les signes sortaient de mon champ de compétences, j'ai dû le réorienter vers son médecin traitant. C'était la bonne décision."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous décrivez la limite sans analyser la coopération.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">2</div><h4>CONSTAT / BILAN</h4></div>
+                    <div class="niveau-subtitle">Vous constatez comment vous avez communiqué et identifiez les obstacles.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous décrivez comment vous avez géré la communication avec le patient et les autres professionnels, et vous identifiez les obstacles rencontrés (vocabulaire, susceptibilités).
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous décrivez votre communication ("J'ai expliqué au patient pourquoi je réorientais, j'ai rédigé un courrier au médecin")</li>
+                            <li>Vous identifiez un obstacle concret ("Le médecin était sceptique sur l'ostéopathie")</li>
+                            <li>Vous mesurez ce qui a facilité ou freiné l'échange</li>
+                            <li>Vous constatez l'effet sur la prise en charge du patient</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'analysez pas en profondeur comment adapter votre discours pour être crédible</li>
+                            <li>Vous ne construisez pas de protocole pour l'avenir</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "J'ai expliqué au patient, sans l'alarmer, pourquoi je préférais qu'il voie son médecin, et j'ai rédigé un courrier de transmission. L'obstacle principal a été le scepticisme du médecin vis-à-vis de l'ostéopathie, et un vocabulaire différent du sien. J'ai senti que ma manière de m'exprimer pouvait soit faciliter, soit bloquer la coopération."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous constatez votre communication et identifiez les obstacles.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">3</div><h4>ANALYSE TRANSFORMATRICE</h4></div>
+                    <div class="niveau-subtitle">Vous creusez : vous comprenez comment adapter votre discours pour coopérer.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous explorez comment adapter votre langage ostéopathique pour être compris et crédible face au corps médical, et ce que cette coopération exige en termes d'humilité et de rigueur.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous comprenez que parler "le langage commun de la santé" facilite la coopération</li>
+                            <li>Vous analysez comment vous avez traduit vos concepts en termes objectivables</li>
+                            <li>Vous reconnaissez que la crédibilité se gagne par la précision, pas par le jargon</li>
+                            <li>Vous voyez la réorientation comme un acte éthique fort (protéger le patient)</li>
+                            <li>Vous comprenez les enjeux relationnels entre professions</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous ne formalisez pas encore des protocoles durables pour votre cabinet</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "J'ai compris que pour être crédible face au médecin, je devais abandonner mon jargon ostéopathique au profit d'un langage commun de la santé : décrire des faits objectivables, un motif clair, ce que j'ai observé, pourquoi je réoriente. Ma crédibilité ne vient pas de termes savants mais de la précision et de la pertinence de ma transmission. J'ai aussi réalisé que réorienter est un acte éthique fort : reconnaître ma limite, c'est protéger le patient. La coopération demande de l'humilité — accepter que je ne suis qu'un maillon — et du respect mutuel entre professions, même quand les visions diffèrent."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous comprenez comment adapter votre discours pour coopérer.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">4</div><h4>INTÉGRATION / EXPERTISE</h4></div>
+                    <div class="niveau-subtitle">Vous maîtrisez : vous construisez votre éthique de coopération pour votre futur cabinet.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous montrez que l'éthique et la coopération interprofessionnelle sont au cœur de votre future pratique, et vous concevez des <strong>protocoles concrets de communication</strong> pour inscrire votre cabinet dans un parcours de soins coordonné.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous décrivez des protocoles concrets (courriers types, réseau de correspondants, critères de réorientation)</li>
+                            <li>Vous reliez la coopération à la sécurité et au bénéfice du patient</li>
+                            <li>Vous vous positionnez comme acteur d'un parcours de soins, pas comme praticien isolé</li>
+                            <li>Vous intégrez l'éthique de la réorientation dans votre identité professionnelle</li>
+                            <li>Vous voyez l'interprofessionnalité comme une responsabilité, pas une contrainte</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Cette expérience structure mon futur cabinet. Je ne veux pas exercer en isolé : je me vois comme un acteur d'un parcours de soins coordonné. Concrètement, je vais mettre en place des protocoles : des courriers de transmission types, clairs et objectivables ; un réseau de correspondants (médecins, kinés, sages-femmes) que j'aurai rencontrés ; des critères précis de réorientation que je ne transgresserai pas. Mon éthique est simple : reconnaître mes limites n'est pas un aveu de faiblesse, c'est ma première responsabilité de praticien de première intention. Coopérer, ce n'est pas une contrainte administrative, c'est une garantie de sécurité pour mes patients."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous construisez une éthique de coopération concrète pour votre cabinet.</div>
+                </div>
+            </div>
+
+            <!-- DOMAINE 3 -->
+            <div class="domaine d3">
+                <div class="domaine-header">
+                    <div class="domaine-icon">🔬</div>
+                    <h2>Domaine 3 : Esprit critique (lien avec le Mémoire)</h2>
+                </div>
+
+                <div class="questions">
+                    <h4>❓ Questions de guidage</h4>
+                    <ol>
+                        <li>Quelle croyance ou "vérité" ostéopathique as-tu fermement remise en question cette année à travers tes recherches ou ton mémoire ?</li>
+                        <li>Qu'est-ce qui t'a amené à déconstruire ce dogme (preuves scientifiques, littérature contradictoire, échec clinique) ?</li>
+                        <li>Comment as-tu vécu ce changement de paradigme (déstabilisation, libération) ?</li>
+                        <li>Comment cette nouvelle grille de lecture modifie-t-elle concrètement ta pratique manuelle aujourd'hui ?</li>
+                        <li>Quelle place vas-tu accorder à la recherche et à la formation continue dans ta carrière ?</li>
+                    </ol>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">1</div><h4>RÉCIT DESCRIPTIF</h4></div>
+                    <div class="niveau-subtitle">Vous décrivez le dogme remis en question sans l'analyser.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous mentionnez la croyance que vous avez remise en question, sans explorer ce qui vous y a conduit ni comment cela change votre pratique.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous nommez le dogme ("J'ai remis en question telle technique / tel concept")</li>
+                            <li>Vous notez que votre mémoire vous y a amené</li>
+                            <li>Vous restez sur le constat</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'expliquez pas ce qui a déclenché cette remise en question</li>
+                            <li>Vous ne dites pas comment cela change votre pratique</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Pour mon mémoire, j'ai remis en question un concept ostéopathique qu'on m'avait enseigné comme une vérité. J'ai découvert que ce n'était pas si évident."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous nommez le dogme sans analyser la démarche.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">2</div><h4>CONSTAT / BILAN</h4></div>
+                    <div class="niveau-subtitle">Vous identifiez ce qui a déclenché la déconstruction et mesurez le changement.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous expliquez ce qui vous a amené à déconstruire ce dogme (preuves, littérature, échec clinique) et vous constatez l'écart entre ce que vous croyiez et ce que vous pensez maintenant.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous nommez le déclencheur ("La littérature scientifique contredisait ce que j'avais appris")</li>
+                            <li>Vous mesurez l'écart avant/après ("Avant j'y croyais sans réserve, maintenant je nuance")</li>
+                            <li>Vous vous appuyez sur des éléments concrets (études, données, expériences)</li>
+                            <li>Vous constatez ce que cela change dans votre vision</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'explorez pas en profondeur comment vous avez vécu ce changement</li>
+                            <li>Vous ne reliez pas cela à une transformation de votre pratique manuelle</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Ce qui m'a amené à déconstruire ce dogme, c'est la littérature scientifique : en cherchant des preuves pour mon mémoire, j'ai trouvé des études qui contredisaient ce que j'avais appris comme une évidence. Avant, j'appliquais ce concept sans le questionner ; maintenant, je le nuance fortement et je m'appuie davantage sur les données disponibles."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous identifiez le déclencheur et mesurez l'écart.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">3</div><h4>ANALYSE TRANSFORMATRICE</h4></div>
+                    <div class="niveau-subtitle">Vous creusez : vous comprenez ce changement de paradigme et son effet sur votre pratique.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous explorez comment vous avez vécu intérieurement ce changement de paradigme (déstabilisation, puis libération) et comment cette nouvelle grille de lecture transforme concrètement votre pratique manuelle.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous explorez votre vécu ("J'ai d'abord été déstabilisé de voir s'effondrer une certitude, puis libéré")</li>
+                            <li>Vous comprenez que douter d'un dogme n'est pas trahir l'ostéopathie mais la faire grandir</li>
+                            <li>Vous décrivez un changement concret de pratique ("Je n'applique plus telle technique de la même façon")</li>
+                            <li>Vous reliez esprit critique et qualité du soin</li>
+                            <li>Vous distinguez croyance et savoir éprouvé</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'érigez pas encore la recherche en engagement durable de carrière</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Ce changement de paradigme, je l'ai d'abord vécu comme une déstabilisation : voir s'effondrer une certitude sur laquelle je m'appuyais a été inconfortable, presque vertigineux. Puis ça s'est transformé en libération : j'ai compris que douter d'un dogme n'est pas trahir l'ostéopathie, c'est la faire grandir et la rendre plus honnête. Concrètement, ça change ma pratique : je n'applique plus certaines techniques de façon automatique, je les inscris dans ce que les données soutiennent, et j'assume de dire au patient ce qui est éprouvé et ce qui l'est moins. J'ai appris à distinguer une croyance d'un savoir éprouvé — et ça rend mon soin plus juste."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous comprenez le changement de paradigme et son effet sur votre pratique.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">4</div><h4>INTÉGRATION / EXPERTISE</h4></div>
+                    <div class="niveau-subtitle">Vous maîtrisez : vous faites de l'esprit critique un engagement de toute votre carrière.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous montrez que l'esprit critique et la mise à jour des connaissances sont une <strong>responsabilité professionnelle permanente</strong>, et vous vous engagez à donner une place réelle à la recherche et à la formation continue.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous voyez la formation continue comme une obligation éthique, pas une option</li>
+                            <li>Vous reliez la veille scientifique à la qualité et la sécurité du soin</li>
+                            <li>Vous vous engagez concrètement (lectures, formations, esprit de recherche)</li>
+                            <li>Vous comprenez qu'un praticien qui n'évolue plus devient dangereux</li>
+                            <li>Vous intégrez le doute critique comme une vertu professionnelle durable</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Cette expérience de recherche a défini un engagement pour toute ma carrière : je donnerai une vraie place à la formation continue et à la veille scientifique. Ce n'est pas une option, c'est une obligation éthique : les connaissances évoluent, et un praticien qui se fige dans ses certitudes finit par proposer des soins dépassés, voire dangereux. Je veux rester un praticien qui doute, qui se met à jour, qui confronte sa pratique aux données. L'esprit critique que j'ai développé avec mon mémoire n'est pas un exercice ponctuel : c'est une posture que je veux garder toute ma vie. La meilleure version de l'ostéopathe que je serai dans dix ans n'est pas celle d'aujourd'hui — à condition de ne jamais cesser d'apprendre et de questionner."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous faites de l'esprit critique un engagement durable de carrière.</div>
+                </div>
+            </div>
+
+            <!-- DOMAINE 4 -->
+            <div class="domaine d4">
+                <div class="domaine-header">
+                    <div class="domaine-icon">🏛️</div>
+                    <h2>Domaine 4 : Projet d'Installation & Identité</h2>
+                </div>
+
+                <div class="questions">
+                    <h4>❓ Questions de guidage</h4>
+                    <ol>
+                        <li>Au-delà des contraintes administratives, quel aspect de ton projet d'installation te demande le plus d'introspection (choix du lieu, du public cible, travail en équipe ou seul) ?</li>
+                        <li>En quoi ce projet est-il le reflet exact des valeurs cliniques et humaines que tu t'es forgées pendant 5 ans ?</li>
+                        <li>Comment définis-tu ta responsabilité sociétale et de santé publique en tant que futur professionnel de première intention ?</li>
+                        <li>Quelles sont les lignes rouges (éthiques ou financières) que tu refuses de franchir dans ta future installation ?</li>
+                        <li>Quel ostéopathe seras-tu dans un an ?</li>
+                    </ol>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">1</div><h4>RÉCIT DESCRIPTIF</h4></div>
+                    <div class="niveau-subtitle">Vous décrivez votre projet sans introspection.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous décrivez les aspects pratiques de votre projet d'installation, sans explorer ce qu'il dit de vos valeurs ni de l'identité que vous construisez.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous décrivez des éléments concrets ("Je pense m'installer dans telle ville, en libéral")</li>
+                            <li>Vous évoquez surtout la logistique</li>
+                            <li>Vous restez sur le descriptif</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous ne dites pas ce qui demande de l'introspection</li>
+                            <li>Vous ne reliez pas le projet à vos valeurs</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Je prévois de m'installer en libéral dans une ville moyenne, dans un cabinet partagé. Je suis en train de regarder les aspects pratiques."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous décrivez le projet sans introspection.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">2</div><h4>CONSTAT / BILAN</h4></div>
+                    <div class="niveau-subtitle">Vous identifiez l'aspect introspectif et commencez à le relier à vos valeurs.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous identifiez l'aspect de votre projet qui vous demande le plus d'introspection et vous commencez à voir le lien entre vos choix et les valeurs que vous avez développées.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous nommez l'aspect introspectif ("Le choix de travailler seul ou en équipe me questionne vraiment")</li>
+                            <li>Vous commencez à relier ce choix à qui vous êtes</li>
+                            <li>Vous mesurez ce qui est en jeu au-delà du pratique</li>
+                            <li>Vous identifiez le type de patientèle qui vous attire</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'approfondissez pas en quoi le projet incarne précisément vos valeurs</li>
+                            <li>Vous ne définissez pas votre responsabilité sociétale ni vos lignes rouges</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "L'aspect qui me demande le plus d'introspection, c'est le choix de travailler seul ou en équipe pluridisciplinaire. Ce n'est pas qu'une question pratique : ça touche à ma manière de concevoir le soin et à mon besoin (ou non) de collaboration. Je commence à voir que ce choix raconte quelque chose de qui je suis comme praticien."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous identifiez l'aspect introspectif et le reliez à vos valeurs.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">3</div><h4>ANALYSE TRANSFORMATRICE</h4></div>
+                    <div class="niveau-subtitle">Vous creusez : votre projet devient le reflet de vos valeurs et de votre responsabilité.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous explorez en quoi votre projet est le reflet exact des valeurs cliniques et humaines forgées en cinq ans, et vous définissez votre responsabilité sociétale comme professionnel de première intention.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous reliez précisément vos choix à vos valeurs ("Choisir ce public, c'est traduire ma valeur d'accessibilité du soin")</li>
+                            <li>Vous définissez votre responsabilité sociétale (prévention, accès aux soins, santé publique)</li>
+                            <li>Vous comprenez que votre cabinet est un acte qui vous engage, pas seulement une entreprise</li>
+                            <li>Vous voyez le lien entre votre identité et votre pratique future</li>
+                            <li>Vous assumez une vision du soin qui vous est propre</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'avez pas encore posé fermement vos lignes rouges et votre vision à un an</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "En réfléchissant, je vois que mon projet est le reflet exact de mes valeurs. Choisir de m'installer dans un quartier moins bien doté en soignants, c'est traduire concrètement ma valeur d'accessibilité du soin. Vouloir prendre le temps avec chaque patient, c'est mon refus d'une médecine de l'abattage. Mon cabinet n'est pas qu'une entreprise : c'est un acte qui m'engage. Je définis ma responsabilité de professionnel de première intention ainsi : je suis souvent la première porte qu'un patient pousse, donc j'ai une responsabilité de tri, d'orientation, de prévention et d'éducation à la santé. Mon installation incarne la vision du soin que je me suis forgée."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si votre projet reflète vos valeurs et votre responsabilité sociétale.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">4</div><h4>INTÉGRATION / EXPERTISE</h4></div>
+                    <div class="niveau-subtitle">Vous maîtrisez : vous posez vos lignes rouges et incarnez l'ostéopathe que vous devenez.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous montrez que votre projet professionnel est l'aboutissement conscient de votre parcours : vous affirmez vos <strong>lignes rouges éthiques et financières</strong> et vous projetez avec clarté l'ostéopathe que vous serez.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous posez des lignes rouges claires (refus de pratiques contraires à votre éthique, à la sécurité ou à l'intérêt du patient)</li>
+                            <li>Vous articulez vos contraintes économiques avec vos valeurs sans les trahir</li>
+                            <li>Vous projetez une vision précise et incarnée de votre futur exercice</li>
+                            <li>Vous reliez l'ensemble de votre parcours (5 ans) à cette identité aboutie</li>
+                            <li>Vous assumez pleinement votre responsabilité de praticien autonome et éthique</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Au terme de ces cinq ans, je peux poser mes lignes rouges avec fermeté : je refuse de survendre des soins inutiles pour des raisons financières, de promettre des résultats que rien ne soutient, ou de garder un patient que je devrais réorienter. Mes contraintes économiques sont réelles, mais elles ne justifieront jamais de trahir l'intérêt du patient. Dans un an, je me vois comme un praticien de première intention lucide et humble : sûr de son raisonnement sans être arrogant, capable de reconnaître ses limites, ancré dans une éthique de soin et inscrit dans un réseau de confrères. L'ostéopathe que je deviens n'est pas le 'guérisseur' que j'imaginais en première année : c'est un professionnel de santé responsable, critique, humain — et c'est exactement celui que je veux être."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous posez vos lignes rouges et incarnez une vision claire de votre avenir.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p><strong>📖 Comment utiliser ce document</strong></p>
+            <p>Pour chaque domaine, répondez aux 5 questions de guidage. Ensuite, lisez les 4 niveaux d'autoévaluation et positionnez-vous honnêtement. Vous ne serez pas au même niveau dans tous les domaines — et c'est normal, même en A5 ! L'important, c'est de mesurer le chemin parcouru et d'incarner le praticien que vous devenez.</p>
+            <p style="margin-top: 20px; font-size: 0.9em; color: #999;">Portfolio A5 — Formation Ostéopathie | Année 5 : La Professionnalité</p>
+        </div>
+    </div>
+</body>
+</html>
